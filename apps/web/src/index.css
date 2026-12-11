@@ -1,0 +1,53 @@
+@import '@fontsource/prompt/latin-400.css';
+@import '@fontsource/prompt/latin-600.css';
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Prompt', sans-serif;
+  --color-canvas: #00090e;
+  --color-panel: #171d1f;
+  --color-field: #888888;
+  --color-ink: #132e35;
+  --color-copy: #e1e1e1;
+  --color-muted: #bcbcbc;
+  --color-accent: #81fe88;
+  --color-danger: #ffb4ab;
+}
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: var(--font-sans);
+    background: var(--color-canvas);
+    color: var(--color-copy);
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+  }
+
+  button, input, a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  button:not(:disabled), a {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 4px;
+  }
+}
+
+/* Keep the desktop composition proportional to the supplied reference. */
+@media (min-width: 900px) {
+  :root {
+    font-size: clamp(10px, 1.05vw, 16px);
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "name": "codeconnect",
+  "private": true,
+  "packageManager": "pnpm@12.28.0",
+  "scripts": {
+    "web": "pnpm --dir apps/web",
+    "api": "pnpm --dir apps/api exec php artisan",
+    "composer": "pnpm --dir apps/api exec composer",
+    "dev:web": "pnpm --dir apps/web run dev",
+    "dev:api": "pnpm --dir apps/api exec php artisan serve",
+    "build:web": "pnpm --dir apps/web run build",
+    "build:api": "pnpm --dir apps/api run build"
+  }
+}
