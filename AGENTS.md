@@ -18,6 +18,12 @@ Use Atomic Design under `apps/web/src/components/`. Place primitives in `atoms/`
 
 Every component needs a colocated test such as `Button.test.jsx`. Cover essential rendering and user-visible interactions or states, such as activation and disabled behavior. Tailwind is configured through the Vite plugin and shared tokens in `src/index.css`. Run Vitest and React Testing Library with `pnpm web test` or `pnpm web test:watch`.
 
+### Colors and Typography
+
+Define project colors only in the `@theme` palette in `apps/web/src/index.css`. Use the generated Tailwind utilities in components (for example, `bg-graphite`, `text-offwhite`, and `text-green-accent`); do not put hexadecimal colors directly in class names such as `bg-[#00090e]`. Add a named palette token before using a new color. The current palette is `graphite` (`#00090e`), `dark-gray` (`#171d1f`), `medium-gray` (`#888888`), `petroleum` (`#132e35`), `offwhite` (`#e1e1e1`), `light-gray` (`#bcbcbc`), `green-accent` (`#81fe88`), and `error` (`#ffb4ab`).
+
+Use the nearest built-in Tailwind font-size token instead of arbitrary sizes such as `text-[15px]`. Common choices are `text-xs` (12px), `text-sm` (14px), `text-base` (16px), `text-lg` (18px), `text-xl` (20px), `text-2xl` (24px), and `text-3xl` (30px). Use `leading-*` utilities when a design needs a different line height. Keep Prompt as the shared `font-sans` token, and do not resize the root font to scale layouts.
+
 ## Backend
 
 Keep client and server responsibilities separate. Make requests self-contained, independent of server-side conversational sessions. Let intermediaries such as proxies operate without clients knowing which layer serves a request. Declare cacheability with HTTP headers. Code on demand is optional. [REST architectural constraints](https://www-dev.ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style.htm)

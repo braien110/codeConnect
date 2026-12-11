@@ -4,22 +4,22 @@
 
 @theme {
   --font-sans: 'Prompt', sans-serif;
-  --color-canvas: #00090e;
-  --color-panel: #171d1f;
-  --color-field: #888888;
-  --color-ink: #132e35;
-  --color-copy: #e1e1e1;
-  --color-muted: #bcbcbc;
-  --color-accent: #81fe88;
-  --color-danger: #ffb4ab;
+  --color-graphite: #00090e;
+  --color-dark-gray: #171d1f;
+  --color-medium-gray: #888888;
+  --color-petroleum: #132e35;
+  --color-offwhite: #e1e1e1;
+  --color-light-gray: #bcbcbc;
+  --color-green-accent: #81fe88;
+  --color-error: #ffb4ab;
 }
 
 @layer base {
   :root {
     color-scheme: dark;
     font-family: var(--font-sans);
-    background: var(--color-canvas);
-    color: var(--color-copy);
+    background: var(--color-graphite);
+    color: var(--color-offwhite);
     font-synthesis: none;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
@@ -40,14 +40,7 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--color-green-accent);
     outline-offset: 4px;
-  }
-}
-
-/* Keep the desktop composition proportional to the supplied reference. */
-@media (min-width: 900px) {
-  :root {
-    font-size: clamp(10px, 1.05vw, 16px);
   }
 }

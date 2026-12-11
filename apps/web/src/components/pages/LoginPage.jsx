@@ -7,7 +7,7 @@ async function submitLogin() {
   throw new Error('O login ainda não está conectado ao servidor.')
 }
 
-export default function LoginPage({ onLogin = submitLogin }) {
+export default function LoginPage({ onLogin = submitLogin, onRegister }) {
   const [notice, setNotice] = useState('')
 
   return (
@@ -20,12 +20,12 @@ export default function LoginPage({ onLogin = submitLogin }) {
       <SocialLogin onSelect={(provider) => setNotice(`O login com ${provider} estará disponível em breve.`)} />
       <footer className="mt-5 text-center">
         <p className="text-xs">Ainda não tem conta?</p>
-        <button type="button" onClick={() => setNotice('O cadastro estará disponível em breve.')} className="mt-2 inline-flex items-center justify-center gap-3 rounded-sm text-sm text-accent hover:underline hover:underline-offset-4">
+        <button type="button" onClick={() => onRegister ? onRegister() : setNotice('O cadastro estará disponível em breve.')} className="mt-2 inline-flex items-center justify-center gap-3 rounded-sm text-sm text-green-accent hover:underline hover:underline-offset-4">
           Crie seu cadastro!
           <img src="/images/Ícones/PNG/assignment.png" alt="" className="h-4 w-auto" />
         </button>
       </footer>
-      {notice && <p role="status" className="mt-4 text-center text-xs text-muted">{notice}</p>}
+      {notice && <p role="status" className="mt-4 text-center text-xs text-light-gray">{notice}</p>}
     </AuthLayout>
   )
 }

@@ -1,5 +1,13 @@
 # React + Vite
 
+## Testes automatizados de acessibilidade
+
+Instale o navegador headless uma vez com `pnpm --dir apps/web exec playwright install chromium-headless-shell`. Depois execute `pnpm web test:a11y` na raiz do repositório.
+
+Os testes usam Chromium e axe-core nas telas de login e cadastro, nos estados inicial e de erro de validação, em tamanhos desktop e mobile. As regras incluem os critérios automatizáveis de WCAG 2.0, 2.1 e 2.2 nos níveis A e AA. Falhas confirmadas fazem o comando terminar com erro. O relatório HTML fica em `apps/web/playwright-report/index.html`, com um anexo JSON por teste para violações e itens inconclusivos.
+
+A ausência de falhas automáticas não comprova conformidade WCAG AA. Revise os itens inconclusivos e faça testes manuais de teclado, leitor de tela, zoom/reflow e demais critérios que o axe não consegue verificar sozinho.
+
 This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
 Currently, two official plugins are available:

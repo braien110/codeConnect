@@ -62,7 +62,7 @@ export default function LoginForm({ onSubmit, onForgotPassword }) {
           />
           <div className="mt-1.5 flex items-center justify-between gap-2">
             <Checkbox name="remember" defaultChecked>Lembrar-me</Checkbox>
-            <button type="button" onClick={onForgotPassword} className="rounded-sm text-xs underline underline-offset-2 hover:text-accent">Esqueci a senha</button>
+            <button type="button" onClick={onForgotPassword} className="rounded-sm text-xs underline underline-offset-2 hover:text-green-accent">Esqueci a senha</button>
           </div>
         </div>
       </fieldset>
@@ -72,7 +72,7 @@ export default function LoginForm({ onSubmit, onForgotPassword }) {
           {!pending && <ArrowRightIcon size="1rem" aria-hidden="true" />}
         </Button>
       </div>
-      {message && <p role="alert" className="mt-3 text-xs text-danger">{message}</p>}
+      {message && <p role="alert" className="mt-3 text-xs text-error">{message}</p>}
     </form>
   )
 }
