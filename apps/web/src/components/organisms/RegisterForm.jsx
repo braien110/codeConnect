@@ -16,7 +16,7 @@ export default function RegisterForm({ onSubmit }) {
     const form = event.currentTarget
     const values = new FormData(form)
     const name = values.get('name').trim()
-    const email = values.get('email').trim()
+    const email = values.get('email').trim().toLowerCase()
     const password = values.get('password')
     const nextErrors = {
       name: name ? '' : 'Informe seu nome completo.',
@@ -35,6 +35,13 @@ export default function RegisterForm({ onSubmit }) {
     try {
       await onSubmit({ name, email, password, remember: values.has('remember') })
     } catch (error) {
+      if (error?.errors) {
+        setErrors({
+          name: error.errors.name?.[0] || '',
+          email: error.errors.email?.[0] || '',
+          password: error.errors.password?.[0] || '',
+        })
+      }
       setMessage(error instanceof Error ? error.message : 'Não foi possível criar sua conta. Tente novamente.')
     } finally {
       setPending(false)

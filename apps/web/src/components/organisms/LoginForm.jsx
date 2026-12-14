@@ -15,24 +15,27 @@ export default function LoginForm({ onSubmit, onForgotPassword }) {
 
     const form = event.currentTarget
     const values = new FormData(form)
-    const username = values.get('username').trim()
+    const email = values.get('email').trim().toLowerCase()
     const password = values.get('password')
     const nextErrors = {
-      username: username ? '' : 'Informe seu email ou usuário.',
+      email: /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ? '' : 'Informe um email válido.',
       password: password ? '' : 'Informe sua senha.',
     }
     setErrors(nextErrors)
     setMessage('')
 
-    if (nextErrors.username || nextErrors.password) {
-      form.elements.namedItem(nextErrors.username ? 'username' : 'password').focus()
+    if (nextErrors.email || nextErrors.password) {
+      form.elements.namedItem(nextErrors.email ? 'email' : 'password').focus()
       return
     }
 
     setPending(true)
     try {
-      await onSubmit({ username, password, remember: values.has('remember') })
+      await onSubmit({ email, password, remember: values.has('remember') })
     } catch (error) {
+      if (error?.errors) {
+        setErrors({ email: error.errors.email?.[0] || '', password: error.errors.password?.[0] || '' })
+      }
       setMessage(error instanceof Error ? error.message : 'Não foi possível entrar. Tente novamente.')
     } finally {
       setPending(false)
@@ -43,12 +46,13 @@ export default function LoginForm({ onSubmit, onForgotPassword }) {
     <form onSubmit={handleSubmit} noValidate aria-label="Entrar na CodeConnect" aria-busy={pending}>
       <fieldset disabled={pending} className="space-y-3">
         <FormField
-          label="Email ou usuário"
-          name="username"
-          autoComplete="username"
-          placeholder="usuario123"
+          label="Email"
+          name="email"
+          type="email"
+          autoComplete="email"
+          placeholder="seu@email.com"
           required
-          error={errors.username}
+          error={errors.email}
         />
         <div>
           <FormField

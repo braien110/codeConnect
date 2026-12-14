@@ -3,11 +3,7 @@ import AuthLayout from '../templates/AuthLayout.jsx'
 import RegisterForm from '../organisms/RegisterForm.jsx'
 import SocialLogin from '../molecules/SocialLogin.jsx'
 
-async function submitRegistration() {
-  throw new Error('O cadastro ainda não está conectado ao servidor.')
-}
-
-export default function RegisterPage({ onRegister = submitRegistration, onLogin }) {
+export default function RegisterPage({ onRegister, onLogin }) {
   const [notice, setNotice] = useState('')
   return (
     <AuthLayout variant="register" banner="/images/Imagens Gerais/IMG2_Desktop.png" bannerAlt="Desenvolvedora em um ambiente tecnológico iluminado de verde, com a marca CodeConnect.">

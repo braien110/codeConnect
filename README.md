@@ -11,6 +11,8 @@ Na raiz do workspace, rode `pnpm composer run setup`. O comando instala as depen
 
 Para habilitar a autenticação JWT na primeira configuração, rode `pnpm api jwt:secret`. A chave fica em `apps/api/.env` e não deve ser versionada. Os endpoints são `POST /api/register` (`name`, `email`, `password`), `POST /api/login` (`email`, `password`) e `GET /api/user` com o cabeçalho `Authorization: Bearer <access_token>`.
 
+O frontend usa `/api` como base. Em desenvolvimento e no preview do Vite, esse caminho é encaminhado para `http://127.0.0.1:8000`. Em produção, configure o servidor que hospeda o frontend para encaminhar `/api` ao Laravel. O cadastro faz login em seguida; a opção “Lembrar-me” controla se o JWT fica no armazenamento local ou apenas na sessão da aba.
+
 ## Comandos na raiz
 
 Para iniciar os dois apps, rode `pnpm dev:web` e `pnpm dev:api` em terminais separados. Por padrão, o React fica em `http://localhost:5173` e o Laravel em `http://127.0.0.1:8000`.

@@ -3,11 +3,7 @@ import LoginForm from '../organisms/LoginForm.jsx'
 import SocialLogin from '../molecules/SocialLogin.jsx'
 import AuthLayout from '../templates/AuthLayout.jsx'
 
-async function submitLogin() {
-  throw new Error('O login ainda não está conectado ao servidor.')
-}
-
-export default function LoginPage({ onLogin = submitLogin, onRegister }) {
+export default function LoginPage({ onLogin, onRegister }) {
   const [notice, setNotice] = useState('')
 
   return (
