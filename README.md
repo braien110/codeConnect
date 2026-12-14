@@ -9,6 +9,8 @@ Use Node.js 22.12 ou superior, pnpm 12, Composer 2 e PHP 8.4.1 ou superior com a
 
 Na raiz do workspace, rode `pnpm composer run setup`. O comando instala as dependências dos dois apps, configura o `.env` do Laravel, cria o banco SQLite local, executa as migrations e compila os assets do Laravel.
 
+Para habilitar a autenticação JWT na primeira configuração, rode `pnpm api jwt:secret`. A chave fica em `apps/api/.env` e não deve ser versionada. Os endpoints são `POST /api/register` (`name`, `email`, `password`), `POST /api/login` (`email`, `password`) e `GET /api/user` com o cabeçalho `Authorization: Bearer <access_token>`.
+
 ## Comandos na raiz
 
 Para iniciar os dois apps, rode `pnpm dev:web` e `pnpm dev:api` em terminais separados. Por padrão, o React fica em `http://localhost:5173` e o Laravel em `http://127.0.0.1:8000`.
