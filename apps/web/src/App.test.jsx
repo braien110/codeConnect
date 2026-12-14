@@ -39,6 +39,7 @@ it('registers, logs in, reads the user, and logs out', async () => {
     .mockResolvedValueOnce({ ok: true, json: async () => ({ id: 1, name: 'Ana' }) })
     .mockResolvedValueOnce({ ok: true, json: async () => ({ access_token: 'jwt', expires_in: 3600 }) })
     .mockResolvedValueOnce({ ok: true, json: async () => ({ id: 1, name: 'Ana', email: 'ana@example.com' }) })
+    .mockResolvedValue({ ok: true, json: async () => ({ data: [], meta: { last_page: 1 } }) })
   vi.stubGlobal('fetch', fetch)
   render(<App />)
 
@@ -48,23 +49,23 @@ it('registers, logs in, reads the user, and logs out', async () => {
   await user.type(screen.getByLabelText('Senha'), 'senha123')
   await user.click(screen.getByRole('button', { name: 'Cadastrar' }))
 
-  expect(await screen.findByText('Olá, Ana!')).toBeInTheDocument()
+  expect(await screen.findByRole('region', { name: 'Feed de posts' })).toBeInTheDocument()
   expect(window.location.pathname).toBe('/')
-  expect(fetch).toHaveBeenCalledTimes(3)
+  expect(fetch).toHaveBeenCalledTimes(4)
   expect(localStorage.length).toBe(1)
   await user.click(screen.getByRole('button', { name: 'Sair' }))
-  expect(window.location.pathname).toBe('/login')
+  expect(window.location.pathname).toBe('/')
   expect(localStorage.length).toBe(0)
-  expect(screen.getByRole('form', { name: 'Entrar na CodeConnect' })).toBeInTheDocument()
+  expect(screen.getByRole('button', { name: 'Login' })).toBeInTheDocument()
 })
 
 it('restores a valid session through /api/user', async () => {
   saveSession({ access_token: 'jwt', expires_in: 3600 }, false)
-  const fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ name: 'Ana', email: 'ana@example.com' }) })
+  const fetch = vi.fn().mockImplementation((url) => Promise.resolve({ ok: true, json: async () => url === '/api/user' ? { name: 'Ana', email: 'ana@example.com' } : { data: [], meta: { last_page: 1 } } }))
   vi.stubGlobal('fetch', fetch)
   render(<App />)
   expect(screen.getByRole('status')).toHaveTextContent('Verificando sessão…')
-  expect(await screen.findByText('Olá, Ana!')).toBeInTheDocument()
+  expect(await screen.findByRole('region', { name: 'Feed de posts' })).toBeInTheDocument()
   expect(fetch).toHaveBeenCalledWith('/api/user', expect.objectContaining({ headers: expect.objectContaining({ Authorization: 'Bearer jwt' }) }))
 })
 
